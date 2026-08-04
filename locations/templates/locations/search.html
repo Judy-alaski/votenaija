@@ -1,0 +1,74 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <h1>Find Your Polling Unit</h1>
+
+    <form method="GET">
+
+        <div class="row">
+
+            <div class="col-md-10">
+
+                <input
+                    type="text"
+                    name="q"
+                    value="{{ query }}"
+                    class="form-control"
+                    placeholder="Search polling unit">
+
+            </div>
+
+            <div class="col-md-2">
+
+                <button
+                    type="submit"
+                    class="btn btn-success w-100">
+
+                    Search
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+    <hr>
+
+    {% for pu in results %}
+
+        <div class="card mb-2">
+
+            <div class="card-body">
+
+                <h5>{{ pu.name }}</h5>
+
+                <small>
+                    Code: {{ pu.code }}
+                </small>
+
+            </div>
+
+        </div>
+
+    {% empty %}
+
+        {% if query %}
+
+            <div class="alert alert-warning">
+
+                No polling units found.
+
+            </div>
+
+        {% endif %}
+
+    {% endfor %}
+
+</div>
+
+{% endblock %}

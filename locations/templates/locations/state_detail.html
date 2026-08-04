@@ -1,0 +1,160 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+```
+<!-- State Header -->
+
+<div class="text-center mb-5">
+
+    <h1 class="display-4 fw-bold text-success">
+
+        🇳🇬 {{ state.name }}
+
+    </h1>
+
+    <p class="lead text-muted">
+
+        Explore Local Government Areas, Wards and Polling Units
+
+    </p>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="row mb-5">
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card border-0 shadow bg-success text-white">
+
+            <div class="card-body text-center">
+
+                <h1>
+
+                    {{ lgas.count }}
+
+                </h1>
+
+                <h5>
+
+                    Local Government Areas
+
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 mb-4">
+
+        <div class="card border-0 shadow bg-primary text-white">
+
+            <div class="card-body text-center">
+
+                <h1>
+
+                    {{ state.name }}
+
+                </h1>
+
+                <h5>
+
+                    State Overview
+
+                </h5>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Section Title -->
+
+<div class="d-flex justify-content-between align-items-center mb-4">
+
+    <h2 class="fw-bold">
+
+        Local Government Areas
+
+    </h2>
+
+    <span class="badge bg-success fs-6">
+
+        {{ lgas.count }} LGAs
+
+    </span>
+
+</div>
+
+<!-- LGA Cards -->
+
+<div class="row">
+
+    {% for lga in lgas %}
+
+        <div class="col-md-6 col-lg-4 mb-4">
+
+            <div class="card border-0 shadow h-100">
+
+                <div class="card-header bg-success text-white">
+
+                    <h5 class="mb-0">
+
+                        {{ lga.name }}
+
+                    </h5>
+
+                </div>
+
+                <div class="card-body">
+
+                    <div class="mb-3">
+
+                        <span class="badge bg-warning text-dark">
+
+                            🏘 {{ lga.ward_count }} Wards
+
+                        </span>
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <span class="badge bg-info text-dark">
+
+                            🗳 {{ lga.polling_unit_count }} Polling Units
+
+                        </span>
+
+                    </div>
+
+                    <a href="{% url 'lga_detail' lga.id %}"
+                       class="btn btn-success w-100">
+
+                        View Wards
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    {% endfor %}
+
+</div>
+```
+
+</div>
+
+{% endblock %}

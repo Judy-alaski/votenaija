@@ -1,0 +1,239 @@
+{% extends 'base.html' %}
+
+{% load static %}
+
+{% load humanize %}
+
+{% block title %}
+
+Election Statistics
+
+{% endblock %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="fw-bold text-success">
+
+            🇳🇬 Nigeria Election Statistics
+
+        </h1>
+
+        <p class="lead text-muted">
+
+            PVC Registration Statistics Across All States
+
+        </p>
+
+        <div class="row mt-5 mb-5">
+
+    <!-- Registered Voters -->
+    <div class="col-md-3 mb-4">
+        <div class="card border-0 shadow text-center h-100">
+            <div class="card-body">
+
+                <img src="{% static 'images/vote-eligible.svg' %}"
+                     class="img-fluid"
+                     style="max-height:70px;">
+
+                <h2 class="text-success mt-3">
+                    {{ total_registered|intcomma }}
+                </h2>
+
+                <h6>
+                    Registered Voters
+                </h6>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- PVC Collected -->
+    <div class="col-md-3 mb-4">
+        <div class="card border-0 shadow text-center h-100">
+            <div class="card-body">
+
+                <img src="{% static 'images/vote-collection.svg' %}"
+                     class="img-fluid"
+                     style="max-height:70px;">
+
+                <h2 class="text-primary mt-3">
+                    {{ total_collected|intcomma }}
+                </h2>
+
+                <h6>
+                    PVC Collected
+                </h6>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Uncollected PVC -->
+    <div class="col-md-3 mb-4">
+        <div class="card border-0 shadow text-center h-100">
+            <div class="card-body">
+
+                <img src="{% static 'images/vote-registration.svg' %}"
+                     class="img-fluid"
+                     style="max-height:70px;">
+
+                <h2 class="text-warning mt-3">
+                    {{ total_uncollected|intcomma }}
+                </h2>
+
+                <h6>
+                    Uncollected PVCs
+                </h6>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- Votes Cast -->
+    <div class="col-md-3 mb-4">
+        <div class="card border-0 shadow text-center h-100">
+            <div class="card-body">
+
+                <img src="{% static 'images/vote-polling.svg' %}"
+                     class="img-fluid"
+                     style="max-height:70px;">
+
+                <h2 class="text-danger mt-3">
+                    {{ total_votes|intcomma }}
+                </h2>
+
+                <h6>
+                    Votes Cast
+                </h6>
+
+            </div>
+        </div>
+    </div>
+
+</div>
+
+    <div class="table-responsive">
+
+        <table class="table table-striped table-hover">
+
+            <thead class="table-success">
+                
+                <tr>
+                    
+                    <th>State</th>
+                    
+                    <th class="text-end">Registered</th>
+                    
+                    <th class="text-end">Collected</th>
+                    
+                    <th class="text-end">Uncollected</th>
+                    
+                    <th class="text-center">Collection %</th>
+                    
+                    <th>Status</th>
+                
+                </tr>
+            </thead>
+
+            <tbody>
+
+{% for stat in stats %}
+
+<tr>
+
+    <td>
+
+        <strong>{{ stat.state.name }}</strong>
+
+    </td>
+
+    <td class="text-end">
+
+        {{ stat.registered_voters|intcomma }}
+
+    </td>
+
+    <td class="text-end text-success">
+
+        {{ stat.pvc_collected|intcomma }}
+
+    </td>
+
+    <td class="text-end text-danger">
+
+        {{ stat.uncollected_pvcs|intcomma }}
+
+    </td>
+
+    <td style="width:250px;">
+
+        <div class="progress" style="height:22px;">
+
+            <div
+                class="progress-bar bg-success"
+                role="progressbar"
+                style="width: {{ stat.pvc_collection_percentage }}%;">
+
+                {{ stat.pvc_collection_percentage }}%
+
+            </div>
+
+        </div>
+
+    </td>
+
+    <td>
+
+        {% if stat.pvc_collection_percentage >= 95 %}
+
+            <span class="badge bg-success">
+
+                Excellent
+
+            </span>
+
+        {% elif stat.pvc_collection_percentage >= 90 %}
+
+            <span class="badge bg-primary">
+
+                Very Good
+
+            </span>
+
+        {% elif stat.pvc_collection_percentage >= 80 %}
+
+            <span class="badge bg-warning text-dark">
+
+                Good
+
+            </span>
+
+        {% else %}
+
+            <span class="badge bg-danger">
+
+                Needs Improvement
+
+            </span>
+
+        {% endif %}
+
+    </td>
+
+</tr>
+
+{% endfor %}
+
+</tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+{% endblock %}

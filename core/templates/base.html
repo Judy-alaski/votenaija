@@ -1,0 +1,223 @@
+{% load static %}
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+      content="width=device-width, initial-scale=1">
+
+<title>
+
+    {% block title %}
+
+        VoteNaija 2027
+
+    {% endblock %}
+
+</title>
+
+<!-- Bootstrap -->
+
+<link
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet">
+
+<!-- Bootstrap Icons -->
+
+<link
+    rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<!-- Custom CSS -->
+
+<link
+    rel="stylesheet"
+    href="{% static 'css/style.css' %}">
+
+</head>
+
+<body class="bg-light">
+
+<!-- Navigation -->
+
+{% include 'includes/navbar.html' %}
+
+<!-- Django Messages -->
+
+<div class="container mt-3">
+
+    {% if messages %}
+
+        {% for message in messages %}
+
+            <div class="alert alert-{{ message.tags }} alert-dismissible fade show">
+
+                {{ message }}
+
+                <button
+                    class="btn-close"
+                    data-bs-dismiss="alert">
+                </button>
+
+            </div>
+
+        {% endfor %}
+
+    {% endif %}
+
+</div>
+
+<!-- Main Content -->
+
+<main>
+
+    {% block content %}
+
+    {% endblock %}
+
+</main>
+
+<!-- Footer -->
+
+<footer class="bg-success text-white mt-5">
+
+    <div class="container py-5">
+
+        <div class="row">
+
+            <div class="col-md-4">
+
+                <h4>
+
+                    🇳🇬 VoteNaija 2027
+
+                </h4>
+
+                <p>
+
+                    Empowering Nigerians through
+                    voter education,
+                    civic engagement and
+                    election awareness.
+
+                </p>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h5>
+
+                    Quick Links
+
+                </h5>
+
+                <ul class="list-unstyled">
+
+                    <li>
+
+                        <a href="/"
+                           class="text-white text-decoration-none">
+
+                            <i class="bi bi-house-fill"></i>
+
+                            Home
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="/states/"
+                           class="text-white text-decoration-none">
+
+                            <i class="bi bi-geo-fill"></i>
+
+                            States
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="/search/"
+                           class="text-white text-decoration-none">
+
+                            <i class="bi bi-search"></i>
+
+                            Find Polling Unit
+
+                        </a>
+
+                    </li>
+
+                    <li>
+
+                        <a href="/campaign/"
+                           class="text-white text-decoration-none">
+
+                            <i class="bi bi-megaphone-fill"></i>
+
+                            Campaign
+
+                        </a>
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <h5>
+
+                    About VoteNaija
+
+                </h5>
+
+                <p>
+
+                    A civic platform designed
+                    to help Nigerians locate
+                    polling units and promote
+                    active participation in
+                    the 2027 general elections.
+
+                </p>
+
+            </div>
+
+        </div>
+
+        <hr>
+
+        <div class="text-center">
+
+            <small>
+
+                © 2026 VoteNaija 2027 |
+                Built with Django & Bootstrap
+
+            </small>
+
+        </div>
+
+    </div>
+
+</footer>
+
+<!-- Bootstrap JS -->
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

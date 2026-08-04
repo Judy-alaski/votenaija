@@ -1,0 +1,96 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+    <div class="text-center mb-5">
+
+        <h1 class="display-5 fw-bold">
+
+            {{ ward.name }}
+
+        </h1>
+
+        <p class="lead text-muted">
+
+            {{ ward.lga.name }}
+            -
+            {{ ward.lga.state.name }}
+
+        </p>
+
+    </div>
+
+    <div class="card shadow-sm mb-4">
+
+        <div class="card-body text-center">
+
+            <h3>
+
+                {{ polling_units.count }}
+
+            </h3>
+
+            <p class="mb-0">
+
+                Polling Units
+
+            </p>
+
+        </div>
+
+    </div>
+
+    {% if polling_units %}
+
+        <div class="row">
+
+            {% for pu in polling_units %}
+
+                <div class="col-md-6 col-lg-4 mb-3">
+
+                    <div class="card shadow-sm h-100">
+
+                        <div class="card-body">
+
+                            <h6 class="fw-bold">
+
+                                {{ pu.name }}
+
+                            </h6>
+
+                            {% if pu.code %}
+
+                                <small class="text-muted">
+
+                                    Code:
+                                    {{ pu.code }}
+
+                                </small>
+
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            {% endfor %}
+
+        </div>
+
+    {% else %}
+
+        <div class="alert alert-warning">
+
+            No polling units found.
+
+        </div>
+
+    {% endif %}
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,19 @@
+<form method="POST">
+    {% csrf_token %}
+
+    <div>
+        <label>
+            <input type="checkbox" name="has_pvc" value="1">
+            I have my PVC
+        </label>
+    </div>
+
+    <div>
+        <label>
+            <input type="checkbox" name="will_vote" value="1">
+            I will vote
+        </label>
+    </div>
+
+    <button type="submit">Submit</button>
+</form>

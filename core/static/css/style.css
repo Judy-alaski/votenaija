@@ -1,0 +1,99 @@
+body{
+background:#f5f7fa;
+font-family:Segoe UI,Tahoma,Geneva,Verdana,sans-serif;
+}
+
+/* Navbar */
+
+.navbar{
+transition:.4s;
+}
+
+.navbar-brand{
+font-size:1.5rem;
+letter-spacing:.5px;
+}
+
+.nav-link{
+color:white !important;
+font-weight:500;
+}
+
+.nav-link:hover{
+color:#ffc107 !important;
+}
+
+/* Cards */
+
+.card{
+border:none;
+border-radius:15px;
+transition:.3s;
+}
+
+.card:hover{
+transform:translateY(-8px);
+box-shadow:0 18px 35px rgba(0,0,0,.15);
+}
+
+/* Buttons */
+
+.btn{
+border-radius:30px;
+}
+
+.btn-success{
+background:#198754;
+border:none;
+}
+
+.btn-success:hover{
+background:#146c43;
+}
+
+/* Footer */
+
+footer{
+margin-top:80px;
+}
+
+footer a{
+color:white;
+}
+
+footer a:hover{
+color:#ffc107;
+}
+
+/* Statistics Cards */
+
+.stats-card{
+border-radius:20px;
+
+}
+
+/* Page Titles */
+
+.page-title{
+
+font-weight:bold;
+
+color:#198754;
+
+
+}
+
+/* Badges */
+
+.badge{
+font-size:.9rem;
+padding:10px 15px
+}
+
+/* Tables */
+
+table{
+border-radius:12px;
+
+overflow:hidden;
+}

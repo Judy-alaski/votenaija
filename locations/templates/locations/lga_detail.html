@@ -1,0 +1,148 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container py-5">
+
+```
+<!-- LGA Header -->
+
+<div class="text-center mb-5">
+
+    <h1 class="display-5 fw-bold">
+
+        {{ lga.name }}
+
+    </h1>
+
+    <p class="lead text-muted">
+
+        {{ lga.state.name }} State
+
+    </p>
+
+</div>
+
+<!-- Statistics -->
+
+<div class="row mb-5">
+
+    <div class="col-md-6 mb-3">
+
+        <div class="card shadow-sm text-center">
+
+            <div class="card-body">
+
+                <h2>
+
+                    {{ wards.count }}
+
+                </h2>
+
+                <p class="mb-0">
+
+                    Total Wards
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+    <div class="col-md-6 mb-3">
+
+        <div class="card shadow-sm text-center">
+
+            <div class="card-body">
+
+                <h2>
+
+                    {{ lga.state.name }}
+
+                </h2>
+
+                <p class="mb-0">
+
+                    State
+
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Wards Section -->
+
+<h2 class="mb-4">
+
+    Wards in {{ lga.name }}
+
+</h2>
+
+{% if wards %}
+
+    <div class="row">
+
+        {% for ward in wards %}
+
+            <div class="col-md-6 col-lg-4 mb-4">
+
+                <div class="card shadow-sm h-100">
+
+                    <div class="card-body">
+
+                        <h5 class="card-title">
+
+                            <a href="{% url 'ward_detail' ward.id %}"
+                               class="text-decoration-none">
+
+                                {{ ward.name }}
+
+                            </a>
+
+                        </h5>
+
+                        <p class="text-muted">
+
+                            Polling Units:
+                            {{ ward.polling_units.count }}
+
+                        </p>
+
+                        <a href="{% url 'ward_detail' ward.id %}"
+                           class="btn btn-success btn-sm">
+
+                            View Polling Units
+
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        {% endfor %}
+
+    </div>
+
+{% else %}
+
+    <div class="alert alert-warning">
+
+        No wards found for this LGA.
+
+    </div>
+
+{% endif %}
+```
+
+</div>
+
+{% endblock %}
