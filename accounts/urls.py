@@ -1,8 +1,10 @@
 from django.urls import path
-from .views import register, update_pvc
+from .views import register, user_login
+
+app_name = "accounts"
 
 urlpatterns = [
     path('register/', register, name='register'),
-    path('update-pvc/', update_pvc, name='update_pvc'),
+    path("login/", user_login, name="login"),
     
 ]

@@ -1,36 +1,63 @@
-from django.shortcuts import render, redirect
-from django.contrib.auth.decorators import login_required
-from django.contrib.auth.models import User
-from .models import UserProfile
-from .forms import RegisterForm
+from django.contrib import messages
+from django.contrib.auth import login, authenticate
+from django.shortcuts import redirect, render
+
+from .forms import RegistrationForm
+
 
 def register(request):
-    form = RegisterForm(request.POST or None)
+    if request.method == "POST":
+        form = RegistrationForm(request.POST)
 
-    if request.method == 'POST' and form.is_valid():
-        user = User.objects.create_user(
-            username=form.cleaned_data['username'],
-            email=form.cleaned_data['email'],
-            password=form.cleaned_data['password']
+        if form.is_valid():
+            user = form.save()
+
+            # Log the user in immediately after registration
+            login(request, user)
+
+            messages.success(
+                request,
+                "Your VoteNaija account has been created successfully.",
+            )
+
+            return redirect("core:home")
+
+    else:
+        form = RegistrationForm()
+
+    return render(
+        request,
+        "accounts/register.html",
+        {"form": form},
+    )
+
+def user_login(request):
+    if request.method == "POST":
+        username = request.POST.get("username")
+        password = request.POST.get("password")
+
+        user = authenticate(
+            request,
+            username=username,
+            password=password,
         )
 
-        profile = user.userprofile
-        profile.state = form.cleaned_data['state']
-        profile.save()
+        if user is not None:
+            login(request, user)
 
-        return redirect('login')
+            messages.success(
+                request,
+                "You have logged in successfully.",
+            )
 
-    return render(request, 'core/register.html', {'form': form})
+            return redirect("core:home")
 
-@login_required
-def update_pvc(request):
-    profile = request.user.userprofile
+        messages.error(
+            request,
+            "Invalid username or password.",
+        )
 
-    if request.method == 'POST':
-        profile.has_pvc = request.POST.get('has_pvc') == 'on'
-        profile.will_vote = request.POST.get('will_vote') == 'on'
-        profile.save()
-
-        return redirect('dashboard')
-
-    return render(request, 'accounts/update_pvc.html')    
+    return render(
+        request,
+        "accounts/login.html",
+    )

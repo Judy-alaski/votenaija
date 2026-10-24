@@ -1,19 +1,72 @@
 from django.shortcuts import render
-from locations.models import State, LGA, PollingUnit, Ward
-from election_analytics.models import PVCStats
+
+from locations.models import (
+    State,
+    LGA,
+    Ward,
+    PollingUnit,
+)
+
+from elections.models import (
+    Election,
+    Candidate,
+    PoliticalParty,
+)
+
+
+def get_platform_statistics():
+    """
+    Returns platform statistics for the homepage
+    and future dashboards.
+    """
+
+    return {
+
+        "state_count": State.objects.count(),
+
+        "lga_count": LGA.objects.count(),
+
+        "ward_count": Ward.objects.count(),
+
+        "polling_unit_count": PollingUnit.objects.count(),
+
+        "election_count": Election.objects.count(),
+
+        "candidate_count": Candidate.objects.count(),
+
+        "party_count": PoliticalParty.objects.count(),
+
+    }
+
 
 def home(request):
 
     context = {
-        "states_count": State.objects.count(),
-        "lgas_count": LGA.objects.count(),
-        "wards_count": Ward.objects.count(),
-        "polling_units_count": PollingUnit.objects.count(),
-        "stats": PVCStats.objects.select_related("state").order_by("-pvc_collected")[:6],
+
+        "page_title": "VoteNaija",
+
+        **get_platform_statistics(),
+
     }
 
     return render(
         request,
-        'core/home.html',
-        context
+        "core/home.html",
+        context,
+    )
+
+
+def about(request):
+
+    return render(
+        request,
+        "core/about.html",
+    )
+
+
+def contact(request):
+
+    return render(
+        request,
+        "core/contact.html",
     )

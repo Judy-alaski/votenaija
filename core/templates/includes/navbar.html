@@ -1,105 +1,53 @@
-<nav class="navbar navbar-expand-lg navbar-dark bg-success shadow sticky-top">
+<nav class="navbar navbar-expand-lg navbar-dark bg-success">
 
-```
-<div class="container">
+    <div class="container">
 
-    <!-- Logo -->
+        <a class="navbar-brand fw-bold"
+           href="{% url 'core:home' %}">
 
-    <a class="navbar-brand fw-bold" href="/">
+            VoteNaija
 
-        🇳🇬 VoteNaija 2027
+        </a>
 
-    </a>
+        <button
+            class="navbar-toggler"
+            data-bs-toggle="collapse"
+            data-bs-target="#navbar">
 
-    <!-- Mobile Toggle -->
+            <span class="navbar-toggler-icon"></span>
 
-    <button
-        class="navbar-toggler"
-        type="button"
-        data-bs-toggle="collapse"
-        data-bs-target="#navbarNav">
+        </button>
 
-        <span class="navbar-toggler-icon"></span>
+        <div class="collapse navbar-collapse"
+             id="navbar">
 
-    </button>
+            <ul class="navbar-nav ms-auto">
 
-    <!-- Navigation -->
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'core:home' %}">
+                        Home
+                    </a>
+                </li>
 
-    <div class="collapse navbar-collapse"
-         id="navbarNav">
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'core:about' %}">
+                        About
+                    </a>
+                </li>
 
-        <ul class="navbar-nav ms-auto align-items-lg-center">
+                <li class="nav-item">
+                    <a class="nav-link"
+                       href="{% url 'core:contact' %}">
+                        Contact
+                    </a>
+                </li>
 
-            <li class="nav-item mx-1">
+            </ul>
 
-                <a class="nav-link"
-                   href="/">
-
-                    <i class="bi bi-house-fill"></i>
-
-                    Home
-
-                </a>
-
-            </li>
-
-            <li class="nav-item mx-1">
-
-                <a class="nav-link"
-                   href="{% url 'state_list' %}">
-
-                    <i class="bi bi-geo-alt-fill"></i>
-
-                    States
-
-                </a>
-
-            </li>
-
-            <li class="nav-item mx-1">
-
-                <a class="nav-link"
-                   href="{% url 'search_pu' %}">
-
-                    <i class="bi bi-search"></i>
-
-                    Find Polling Unit
-
-                </a>
-
-            </li>
-
-            <li class="nav-item mx-1">
-
-                <a class="nav-link"
-                   href="{% url 'campaign' %}">
-
-                    <i class="bi bi-megaphone-fill"></i>
-
-                    Campaign
-
-                </a>
-
-            </li>
-
-            <li class="nav-item ms-lg-3">
-
-                <a href="{% url 'search_pu' %}"
-                   class="btn btn-warning text-dark fw-bold">
-
-                    <i class="bi bi-pin-map-fill"></i>
-
-                    Locate My PU
-
-                </a>
-
-            </li>
-
-        </ul>
+        </div>
 
     </div>
-
-</div>
-```
 
 </nav>

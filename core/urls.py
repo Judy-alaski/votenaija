@@ -1,9 +1,11 @@
 from django.urls import path
-from django.contrib.auth.views import LoginView
-from .views import home
+
+from . import views
+
+app_name = "core"
 
 urlpatterns = [
-    path('', home, name='home'),
-    path('login/', LoginView.as_view(), name='login'),
-    
+    path("", views.home, name="home"),
+    path("about/", views.about, name="about"),
+    path("contact/", views.contact, name="contact"),
 ]

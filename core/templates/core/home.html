@@ -1,57 +1,55 @@
-{% extends 'base.html' %}
-
+{% extends "base.html" %}
 {% load static %}
 
 {% block title %}
-VoteNaija 2027
+VoteNaija | Transparent Elections
 {% endblock %}
 
 {% block content %}
 
-<!-- Hero Section -->
+<!-- HERO -->
 
-<section class="bg-success text-white py-5">
-
-<div class="container">
+<section class="py-5">
 
     <div class="row align-items-center">
 
-        <div class="col-lg-7">
+        <div class="col-lg-6">
 
-            <h1 class="display-3 fw-bold">
+            <span class="badge bg-success mb-3">
 
-                🇳🇬 VoteNaija 2027
+                Nigeria Civic Technology Platform
+
+            </span>
+
+            <h1 class="display-4 fw-bold">
+
+                Building Transparent Elections
+                Through Technology
 
             </h1>
 
-            <p class="lead mt-4">
-                Your PVC. Your Voice. Your Future.
+            <p class="lead text-muted mt-4">
 
-            </p>
-
-            <p class="fs-5">
-                Find your polling unit, explore all
-                <strong>37 States</strong>,
-                <strong>774 Local Government Areas</strong>,
-                <strong>7,948 Wards</strong> and
-                <strong>106,716 Polling Units</strong>
-                across Nigeria.
+                VoteNaija empowers citizens with
+                election information, verified
+                results, voter education and
+                transparent analytics.
 
             </p>
 
             <div class="mt-4">
 
-                <a href="{% url 'search_pu' %}"
-                   class="btn btn-warning btn-lg me-3">
+                <a href="#"
+                   class="btn btn-success btn-lg me-3">
 
-                    📍 Find My Polling Unit
+                    Get Started
 
                 </a>
 
-                <a href="{% url 'state_list' %}"
-                   class="btn btn-outline-light btn-lg">
+                <a href="#"
+                   class="btn btn-outline-success btn-lg">
 
-                    🏛 Explore States
+                    Explore Results
 
                 </a>
 
@@ -59,34 +57,36 @@ VoteNaija 2027
 
         </div>
 
-        <div class="col-lg-5 text-center">
-            <img src="{% static 'images/vote-hero.svg' %}" class="img-fluid" alt="VoteNaija Hero" style="max-height:420px;">
+        <div class="col-lg-6 text-center">
+
+            <img
+            src="{% static 'images/vote-hero.svg' %}"
+            class="img-fluid"
+            style="max-height:450px;">
 
         </div>
 
     </div>
 
-</div>
-
 </section>
 
-<!-- Statistics -->
+<!-- NATIONAL STATISTICS -->
 
-<section class="py-5 bg-light">
+<section class="py-5 bg-light rounded-4 my-5">
 
     <div class="container">
 
         <div class="text-center mb-5">
 
-            <h2 class="fw-bold text-success">
+            <h2 class="fw-bold">
 
-                🇳🇬 Nigeria at a Glance
+                VoteNaija at a Glance
 
             </h2>
 
             <p class="text-muted">
 
-                Comprehensive election data across the Federal Republic of Nigeria.
+                Live statistics from the platform.
 
             </p>
 
@@ -94,37 +94,23 @@ VoteNaija 2027
 
         <div class="row g-4">
 
-            <!-- States -->
+            <div class="col-lg-3 col-md-6">
 
-            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm text-center">
 
-                <div class="card shadow stats-card h-100 border-0">
+                    <div class="card-body">
 
-                    <div class="card-body text-center">
+                        <h2 class="text-success fw-bold">
 
-                        <div class="display-4 mb-3">
+                            {{ state_count }}
 
-                            <img src="{% static 'images/vote-state.png' %}" class="img-fluid" alt="VoteNaija States" style="max-height:60px;">
+                        </h2>
 
-                        </div>
-
-                        <h1 class="text-success fw-bold">
-
-                            {{ states_count }}
-
-                        </h1>
-
-                        <h5 class="fw-bold">
+                        <p class="mb-0">
 
                             States
 
-                        </h5>
-
-                        <small class="text-muted">
-
-                            36 States + FCT
-
-                        </small>
+                        </p>
 
                     </div>
 
@@ -132,37 +118,23 @@ VoteNaija 2027
 
             </div>
 
-            <!-- LGAs -->
+            <div class="col-lg-3 col-md-6">
 
-            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm text-center">
 
-                <div class="card shadow stats-card h-100 border-0">
+                    <div class="card-body">
 
-                    <div class="card-body text-center">
+                        <h2 class="text-success fw-bold">
 
-                        <div class="display-4 mb-3">
+                            {{ lga_count }}
 
-                            <img src="{% static 'images/vote-lga.svg' %}" class="img-fluid" alt="VoteNaija LGAs" style="max-height:30px;">
+                        </h2>
 
-                        </div>
+                        <p class="mb-0">
 
-                        <h1 class="text-primary fw-bold">
+                            LGAs
 
-                            {{ lgas_count }}
-
-                        </h1>
-
-                        <h5 class="fw-bold">
-
-                            Local Government Areas
-
-                        </h5>
-
-                        <small class="text-muted">
-
-                            Across Nigeria
-
-                        </small>
+                        </p>
 
                     </div>
 
@@ -170,37 +142,23 @@ VoteNaija 2027
 
             </div>
 
-            <!-- Wards -->
+            <div class="col-lg-3 col-md-6">
 
-            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm text-center">
 
-                <div class="card shadow stats-card h-100 border-0">
+                    <div class="card-body">
 
-                    <div class="card-body text-center">
+                        <h2 class="text-success fw-bold">
 
-                        <div class="display-4 mb-3">
+                            {{ ward_count }}
 
-                            <img src="{% static 'images/vote-ward.svg' %}" class="img-fluid" alt="VoteNaija Wards" style="max-height:60px;">
+                        </h2>
 
-                        </div>
+                        <p class="mb-0">
 
-                        <h1 class="text-warning fw-bold">
+                            Wards
 
-                            {{ wards_count }}
-
-                        </h1>
-
-                        <h5 class="fw-bold">
-
-                            Electoral Wards
-
-                        </h5>
-
-                        <small class="text-muted">
-
-                            Administrative Wards
-
-                        </small>
+                        </p>
 
                     </div>
 
@@ -208,37 +166,23 @@ VoteNaija 2027
 
             </div>
 
-            <!-- Polling Units -->
+            <div class="col-lg-3 col-md-6">
 
-            <div class="col-md-6 col-lg-3">
+                <div class="card border-0 shadow-sm text-center">
 
-                <div class="card shadow stats-card h-100 border-0">
+                    <div class="card-body">
 
-                    <div class="card-body text-center">
+                        <h2 class="text-success fw-bold">
 
-                        <div class="display-4 mb-3">
+                            {{ polling_unit_count }}
 
-                            <img src="{% static 'images/vote-polling.svg' %}" class="img-fluid" alt="VoteNaija Polling" style="max-height:60px;">
+                        </h2>
 
-                        </div>
-
-                        <h1 class="text-danger fw-bold">
-
-                            {{ polling_units_count }}
-
-                        </h1>
-
-                        <h5 class="fw-bold">
+                        <p class="mb-0">
 
                             Polling Units
 
-                        </h5>
-
-                        <small class="text-muted">
-
-                            Nationwide Coverage
-
-                        </small>
+                        </p>
 
                     </div>
 
@@ -252,483 +196,357 @@ VoteNaija 2027
 
 </section>
 
-<!-- Why Your Vote Matters -->
-
-<section class="py-5 bg-white">
-
-<div class="container">
-
-    <div class="text-center mb-5">
-
-        <h2 class="fw-bold text-success">
-
-            Why Your Vote Matters
-
-        </h2>
-
-        <p class="text-muted">
-
-            Every vote shapes Nigeria's future. Your participation helps build a stronger democracy.
-
-        </p>
-
-    </div>
-
-    <div class="row g-4">
-
-        <div class="col-md-3">
-
-            <div class="card shadow h-100 text-center">
-
-                <div class="card-body">
-
-                    <div class="display-4">
-                        
-                         <img src="{% static 'images/vote-health.svg' %}" class="img-fluid" alt="VoteNaija Healthcare" style="max-height:70px;">
-                    
-                    </div>
-
-                    <h5 class="mt-3">Healthcare</h5>
-
-                    <p class="text-muted">
-
-                        Good leadership improves hospitals and healthcare services.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <div class="card shadow h-100 text-center">
-
-                <div class="card-body">
-
-                    <div class="display-4">
-                        
-                        <img src="{% static 'images/vote-education.svg' %}" class="img-fluid" alt="VoteNaija Education" style="max-height:70px;">
-
-                    </div>
-
-                    <h5 class="mt-3">Education</h5>
-
-                    <p class="text-muted">
-
-                        Quality education begins with responsible governance.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <div class="card shadow h-100 text-center">
-
-                <div class="card-body">
-
-                    <div class="display-4">
-                        
-                        <img src="{% static 'images/vote-infrastructure.svg' %}" class="img-fluid" alt="VoteNaija Infrastructure" style="max-height:70px;">
-                    
-                    </div>
-
-                    <h5 class="mt-3">Infrastructure</h5>
-
-                    <p class="text-muted">
-
-                        Better roads and public facilities depend on accountable leaders.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <div class="card shadow h-100 text-center">
-
-                <div class="card-body">
-
-                    <div class="display-4">
-                        
-                        <img src="{% static 'images/vote-economy.svg' %}" class="img-fluid" alt="VoteNaija Economy" style="max-height:70px;">
-                    
-                    </div>
-
-                    <h5 class="mt-3">Economy</h5>
-
-                    <p class="text-muted">
-
-                        Strong policies create jobs and improve economic opportunities.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-    </div>
-
-</div>
-
-</section>
-
-<!-- Quick Access -->
-
-<section class="py-5 bg-light">
-
-
-<div class="container">
-
-    <div class="text-center mb-5">
-
-        <h2 class="fw-bold text-success">
-
-            Quick Access
-
-        </h2>
-
-        <p class="text-muted">
-
-            Access the most important VoteNaija services with one click.
-
-        </p>
-
-    </div>
-
-    <div class="row g-4">
-
-        <div class="col-md-3">
-
-            <a href="{% url 'search_pu' %}"
-               class="text-decoration-none">
-
-                <div class="card shadow h-100 text-center">
-
-                    <div class="card-body">
-
-                        <div class="display-4">
-
-                            <img src="{% static 'images/vote-polling.svg' %}" class="img-fluid" alt="VoteNaija Polling" style="max-height:70px;">
-
-                        </div>
-
-                        <h5 class="mt-3">
-
-                            Find Polling Unit
-
-                        </h5>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <a href="{% url 'state_list' %}"
-               class="text-decoration-none">
-
-                <div class="card shadow h-100 text-center">
-
-                    <div class="card-body">
-
-                        <div class="display-4">
-
-                            <img src="{% static 'images/vote-state.png' %}" class="img-fluid" alt="VoteNaija States" style="max-height:70px;">
-
-                        </div>
-
-                        <h5 class="mt-3">
-
-                            Browse States
-
-                        </h5>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <a href="{% url 'campaign' %}"
-               class="text-decoration-none">
-
-                <div class="card shadow h-100 text-center">
-
-                    <div class="card-body">
-
-                        <div class="display-4">
-
-                            <img src="{% static 'images/vote-campaign.svg' %}" class="img-fluid" alt="VoteNaija Campaign" style="max-height:70px;">
-
-                        </div>
-
-                        <h5 class="mt-3">
-
-                            Campaign
-
-                        </h5>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-        <div class="col-md-3">
-
-            <a href="{% url 'statistics' %}"
-               class="text-decoration-none">
-
-                <div class="card shadow h-100 text-center">
-
-                    <div class="card-body">
-
-                        <div class="display-4">
-
-                            <img src="{% static 'images/vote-statistics.svg' %}" class="img-fluid" alt="VoteNaija Statistics" style="max-height:70px;">
-
-                        </div>
-
-                        <h5 class="mt-3">
-
-                            Statistics
-
-                        </h5>
-
-                    </div>
-
-                </div>
-
-            </a>
-
-        </div>
-
-    </div>
-
-</div>
-
-</section>
-
-<!-- Our Mission -->
+<!-- HOW IT WORKS -->
 
 <section class="py-5">
 
-<div class="container">
+    <div class="container">
 
-    <div class="row align-items-center">
+        <div class="text-center mb-5">
 
-        <div class="col-lg-6">
+            <h2 class="fw-bold">
 
-            <img src="{% static 'images/vote-mission.png' %}"
-                 class="img-fluid rounded shadow"
-                 alt="VoteNaija Mission">
-
-        </div>
-
-        <div class="col-lg-6">
-
-            <h2 class="fw-bold text-success mb-4">
-
-                Our Mission
+                How VoteNaija Works
 
             </h2>
 
-            <p class="lead">
+            <p class="text-muted">
 
-                VoteNaija is committed to empowering every Nigerian
-                with accurate election information, civic education
-                and easy access to polling unit details.
+                Four simple steps to participate in transparent elections.
 
             </p>
 
-            <p>
+        </div>
 
-                Our goal is to improve voter participation by making
-                election information accessible, transparent and easy
-                to understand for every citizen.
+        <div class="row text-center g-4">
 
-            </p>
+            <div class="col-lg-3">
 
-            <a href="{% url 'campaign' %}"
-               class="btn btn-success btn-lg mt-3">
+                <div class="p-4">
 
-                Join the Campaign
+                    <i class="bi bi-person-plus-fill
+                    display-3 text-success"></i>
 
-            </a>
+                    <h4 class="mt-4">
+
+                        Register
+
+                    </h4>
+
+                    <p>
+
+                        Create your account and
+                        join the civic community.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="p-4">
+
+                    <i class="bi bi-credit-card-2-front-fill
+                    display-3 text-success"></i>
+
+                    <h4 class="mt-4">
+
+                        Verify PVC
+
+                    </h4>
+
+                    <p>
+
+                        Update your voter profile
+                        and track PVC ownership.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="p-4">
+
+                    <i class="bi bi-clipboard-data-fill
+                    display-3 text-success"></i>
+
+                    <h4 class="mt-4">
+
+                        Follow Elections
+
+                    </h4>
+
+                    <p>
+
+                        Explore elections,
+                        candidates and polling units.
+
+                    </p>
+
+                </div>
+
+            </div>
+
+            <div class="col-lg-3">
+
+                <div class="p-4">
+
+                    <i class="bi bi-patch-check-fill
+                    display-3 text-success"></i>
+
+                    <h4 class="mt-4">
+
+                        View Verified Results
+
+                    </h4>
+
+                    <p>
+
+                        Access transparent
+                        and community-verified results.
+
+                    </p>
+
+                </div>
+
+            </div>
 
         </div>
 
     </div>
 
-</div>
-
 </section>
 
-<!-- Call To Action -->
+<!-- WHY VOTENAIJA -->
 
-<section class="py-5 bg-success text-white">
+<section class="py-5 bg-success text-white rounded-4">
 
-<div class="container text-center">
+    <div class="container">
 
-    <h2 class="display-5 fw-bold">
+        <div class="row align-items-center">
 
-        Every Vote Counts
+            <div class="col-lg-6">
 
-    </h2>
+                <h2 class="fw-bold mb-4">
 
-    <p class="lead mt-4">
+                    Why VoteNaija?
 
-        Locate your polling unit today and be prepared
-        to participate in the 2027 General Elections.
+                </h2>
 
-    </p>
+                <p class="lead">
 
-    <div class="mt-4">
+                    We are building Nigeria's trusted
+                    civic technology platform for
+                    transparent elections,
+                    voter education and verified
+                    election results.
 
-        <a href="{% url 'search_pu' %}"
-           class="btn btn-warning btn-lg me-3">
+                </p>
 
-            📍 Locate My Polling Unit
+                <ul class="list-unstyled mt-4">
 
-        </a>
+                    <li class="mb-3">
 
-        <a href="{% url 'state_list' %}"
-           class="btn btn-outline-light btn-lg">
+                        <i class="bi bi-check-circle-fill"></i>
 
-            🏛 Browse States
+                        Verified election data
 
-        </a>
+                    </li>
+
+                    <li class="mb-3">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Nationwide polling unit coverage
+
+                    </li>
+
+                    <li class="mb-3">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Community participation
+
+                    </li>
+
+                    <li class="mb-3">
+
+                        <i class="bi bi-check-circle-fill"></i>
+
+                        Secure result verification
+
+                    </li>
+
+                </ul>
+
+            </div>
+
+            <div class="col-lg-6 text-center">
+
+                <img
+                src="{% static 'images/vote-statistics.svg' %}"
+                class="img-fluid">
+
+            </div>
+
+        </div>
 
     </div>
 
-</div>
-
 </section>
 
-<!-- Latest Updates -->
+<!-- CTA -->
 
-<section class="py-5 bg-light">
+<section class="py-5 text-center">
 
-<div class="container">
+    <div class="container">
 
-    <div class="text-center mb-5">
+        <h2 class="fw-bold">
 
-        <h2 class="fw-bold text-success">
-
-            Latest Election Updates
+            Ready to Strengthen Democracy?
 
         </h2>
 
-        <p class="text-muted">
+        <p class="lead text-muted">
 
-            Election news and civic education updates will appear here.
+            Join thousands of Nigerians using technology
+            to promote free, fair and transparent elections.
 
         </p>
 
-    </div>
+        <a href="#"
+           class="btn btn-success btn-lg mt-3">
 
-    <div class="row">
+            Get Started
 
-        <div class="col-md-4">
-
-            <div class="card shadow h-100">
-
-                <div class="card-body">
-
-                    <h5>
-
-                        PVC Registration
-
-                    </h5>
-
-                    <p>
-
-                        Information on PVC registration and collection
-                        will be published here.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-4">
-
-            <div class="card shadow h-100">
-
-                <div class="card-body">
-
-                    <h5>
-
-                        Election Guidelines
-
-                    </h5>
-
-                    <p>
-
-                        Official voting procedures and election-day
-                        guidelines will appear here.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
-
-        <div class="col-md-4">
-
-            <div class="card shadow h-100">
-
-                <div class="card-body">
-
-                    <h5>
-
-                        Civic Education
-
-                    </h5>
-
-                    <p>
-
-                        Learn about your voting rights and responsibilities
-                        as a Nigerian citizen.
-
-                    </p>
-
-                </div>
-
-            </div>
-
-        </div>
+        </a>
 
     </div>
+
+</section>
+
+<!-- FEATURES -->
+
+<section class="py-5">
+
+<div class="row g-4">
+
+<div class="col-md-3">
+
+<div class="card shadow-sm border-0 h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-check-circle-fill
+display-5 text-success"></i>
+
+<h5 class="mt-3">
+
+Verified Results
+
+</h5>
+
+<p>
+
+Access trusted election
+results nationwide.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow-sm border-0 h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-bar-chart-fill
+display-5 text-success"></i>
+
+<h5 class="mt-3">
+
+Analytics
+
+</h5>
+
+<p>
+
+Election insights powered
+by reliable data.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow-sm border-0 h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-person-check-fill
+display-5 text-success"></i>
+
+<h5 class="mt-3">
+
+PVC Tracking
+
+</h5>
+
+<p>
+
+Track PVC collection
+and voter participation.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="col-md-3">
+
+<div class="card shadow-sm border-0 h-100">
+
+<div class="card-body text-center">
+
+<i class="bi bi-shield-check
+display-5 text-success"></i>
+
+<h5 class="mt-3">
+
+Verification
+
+</h5>
+
+<p>
+
+Community-driven
+verification system.
+
+</p>
+
+</div>
+
+</div>
+
+</div>
 
 </div>
 
