@@ -1,5 +1,7 @@
 from django.contrib import messages
 from django.contrib.auth import login, authenticate
+from accounts.models import UserProfile
+from django.contrib.auth.decorators import login_required
 from django.shortcuts import redirect, render
 
 from .forms import RegistrationForm
@@ -50,7 +52,7 @@ def user_login(request):
                 "You have logged in successfully.",
             )
 
-            return redirect("core:home")
+            return redirect("accounts:dashboard")
 
         messages.error(
             request,
@@ -61,3 +63,20 @@ def user_login(request):
         request,
         "accounts/login.html",
     )
+
+@login_required
+def dashboard(request):
+    profile, created = UserProfile.objects.get_or_create(
+        user=request.user,
+        defaults={
+            "role": UserProfile.Role.CITIZEN,
+            "verification_status": UserProfile.VerificationStatus.PENDING,
+        },
+    )
+
+    context = {
+        "profile": profile,
+        "user": request.user,
+    }
+
+    return render(request, "accounts/dashboard.html", context)
